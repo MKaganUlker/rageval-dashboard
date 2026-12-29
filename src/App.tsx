@@ -3,6 +3,7 @@ import { failing, isEvaluationRun, metricNames, metricValue, percentile, summari
 import type { EvaluationResult, EvaluationRun } from "./types";
 
 const fmt = (v: number | undefined) => (v === undefined ? "–" : v.toFixed(3));
+const ms = (v: number) => `${v.toFixed(v < 10 ? 2 : 0)} ms`;
 
 export function SummaryCards({ run }: { run: EvaluationRun }) {
   const latencies = run.results.map((r) => r.latency_ms);
@@ -17,7 +18,7 @@ export function SummaryCards({ run }: { run: EvaluationRun }) {
           <small>min {s.min.toFixed(2)} · max {s.max.toFixed(2)}</small>
         </div>
       ))}
-      <div className="card"><span>p95 latency</span><strong>{percentile(latencies, 95).toFixed(0)} ms</strong></div>
+      <div className="card"><span>p95 latency</span><strong>{ms(percentile(latencies, 95))}</strong></div>
     </section>
   );
 }
@@ -57,7 +58,7 @@ export function ResultsTable({ run, onSelect }: { run: EvaluationRun; onSelect: 
               onKeyDown={(e) => e.key === "Enter" && onSelect(r)}>
               <td>{r.question}</td>
               {names.map((n) => <td key={n}>{fmt(metricValue(r, n))}</td>)}
-              <td>{r.latency_ms.toFixed(0)} ms</td>
+              <td>{ms(r.latency_ms)}</td>
             </tr>
           ))}
         </tbody>
@@ -120,7 +121,8 @@ export default function App({ initial }: { initial?: EvaluationRun }) {
           <p className="muted">{run.name} · {new Date(run.created_at).toLocaleString()}</p>
           <SummaryCards run={run} />
           <div className="split">
-            <ResultsTable run={run} onSelect={setSelected} />
+            {/* key: another run may have other metrics, so the filters start fresh */}
+            <ResultsTable key={run.id} run={run} onSelect={setSelected} />
             {selected && <Detail result={selected} />}
           </div>
         </>

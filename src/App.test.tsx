@@ -73,6 +73,19 @@ describe("App", () => {
     expect(items[1]).toHaveTextContent("doc-b");
   });
 
+  it("resets the filters when a run with other metrics is opened", async () => {
+    render(<App initial={run} />);
+    const other = { ...run, id: "r2", results: run.results.map((r) => ({ ...r, metrics: [{ name: "hit_rate@5", value: 1 }] })) };
+    await userEvent.upload(screen.getByLabelText("run file"), new File([JSON.stringify(other)], "r2.json", { type: "application/json" }));
+    expect(await screen.findByTestId("card-hit_rate@5")).toBeInTheDocument();
+    expect(screen.getByTestId("row-count")).toHaveTextContent("0 of 3");
+  });
+
+  it("keeps sub-10 ms latencies readable", () => {
+    render(<App initial={{ ...run, results: run.results.map((r) => ({ ...r, latency_ms: 0.442 })) }} />);
+    expect(within(screen.getByLabelText("summary")).getByText("0.44 ms")).toBeInTheDocument();
+  });
+
   it("rejects a file that is not a run", async () => {
     render(<App initial={run} />);
     const file = new File(['{"hello": 1}'], "bad.json", { type: "application/json" });
