@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Compare } from "./Compare";
 import { failing, isEvaluationRun, metricNames, metricValue, percentile, summarise } from "./stats";
 import type { EvaluationResult, EvaluationRun } from "./types";
 
@@ -83,21 +84,33 @@ export function Detail({ result }: { result: EvaluationResult }) {
   );
 }
 
-export default function App({ initial }: { initial?: EvaluationRun }) {
+async function readRun(file: File): Promise<EvaluationRun> {
+  const data: unknown = JSON.parse(await file.text());
+  if (!isEvaluationRun(data)) throw new Error("not a run");
+  return data;
+}
+
+const demo = (name: string): Promise<EvaluationRun> => fetch(`./${name}.json`).then((r) => r.json());
+
+export default function App({ initial, initialBefore }: { initial?: EvaluationRun; initialBefore?: EvaluationRun }) {
   const [run, setRun] = useState<EvaluationRun | undefined>(initial);
+  const [before, setBefore] = useState<EvaluationRun | undefined>(initialBefore);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<EvaluationResult>();
 
   useEffect(() => {
     if (initial) return;
-    fetch("./sample-run.json").then((r) => r.json()).then(setRun).catch(() => setError("Could not load the sample run."));
+    Promise.all([demo("minilm-run"), demo("sample-run")])
+      .then(([after, first]) => {
+        setRun(after);
+        setBefore(first);
+      })
+      .catch(() => setError("Could not load the sample runs."));
   }, [initial]);
 
-  async function loadFile(file: File) {
+  async function open(file: File, use: (r: EvaluationRun) => void) {
     try {
-      const data = JSON.parse(await file.text());
-      if (!isEvaluationRun(data)) throw new Error();
-      setRun(data);
+      use(await readRun(file));
       setSelected(undefined);
       setError("");
     } catch {
@@ -109,16 +122,32 @@ export default function App({ initial }: { initial?: EvaluationRun }) {
     <main>
       <header>
         <h1>RAGEval dashboard</h1>
-        <label className="upload">
-          Open run JSON
-          <input type="file" accept=".json" aria-label="run file"
-            onChange={(e) => e.target.files?.[0] && loadFile(e.target.files[0])} />
-        </label>
+        <div className="uploads">
+          <label className="upload">
+            Open run
+            <input type="file" accept=".json" aria-label="run file"
+              onChange={(e) => e.target.files?.[0] && open(e.target.files[0], (r) => { setRun(r); setBefore(undefined); })} />
+          </label>
+          <label className="upload">
+            Compare with
+            <input type="file" accept=".json" aria-label="earlier run file"
+              onChange={(e) => e.target.files?.[0] && open(e.target.files[0], setBefore)} />
+          </label>
+        </div>
       </header>
       {error && <p role="alert">{error}</p>}
       {run && (
         <>
           <p className="muted">{run.name} · {new Date(run.created_at).toLocaleString()}</p>
+          {before && (
+            <>
+              <h2>
+                Compared with {before.name} <button onClick={() => setBefore(undefined)}>Stop comparing</button>
+              </h2>
+              <Compare key={before.id + run.id} before={before} after={run} />
+              <h2>{run.name} on its own</h2>
+            </>
+          )}
           <SummaryCards run={run} />
           <div className="split">
             {/* key: another run may have other metrics, so the filters start fresh */}

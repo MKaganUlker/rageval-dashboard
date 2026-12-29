@@ -49,3 +49,21 @@ export function isEvaluationRun(x: unknown): x is EvaluationRun {
   return !!o && typeof o.name === "string" && Array.isArray(o.results) &&
     o.results.every((r) => typeof r.example_id === "string" && Array.isArray(r.metrics));
 }
+
+export interface Pair {
+  id: string;
+  question: string;
+  before: EvaluationResult;
+  after: EvaluationResult;
+  change: number;
+}
+
+/** The questions both runs answered, with the change of one metric. Runs on different data share none. */
+export function pairs(before: EvaluationRun, after: EvaluationRun, metric: string): Pair[] {
+  const old = new Map(before.results.map((r) => [r.example_id, r]));
+  return after.results.flatMap((r) => {
+    const b = old.get(r.example_id);
+    if (!b || b.question !== r.question) return [];
+    return [{ id: r.example_id, question: r.question, before: b, after: r, change: (metricValue(r, metric) ?? 0) - (metricValue(b, metric) ?? 0) }];
+  });
+}

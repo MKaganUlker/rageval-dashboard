@@ -19,3 +19,25 @@ tbody tr:hover, tbody tr:focus { background: #f3f6f9; outline: none; }
 .detail { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 12px; }
 .detail h2 { font-size: 16px; }
 [role="alert"] { color: #cf222e; }
+
+.uploads { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+main > h2 { font-size: 18px; margin: 24px 0 12px; }
+button { font: inherit; background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+button[aria-pressed="true"] { background: #1f2328; border-color: #1f2328; color: #fff; }
+.controls [role="group"] { display: flex; flex-wrap: wrap; gap: 6px; }
+.metrics { max-width: 760px; margin-bottom: 16px; }
+.metrics tbody tr { cursor: default; }
+.metrics th[scope] { font-weight: 400; }
+.questions { list-style: none; padding: 0; margin: 0; max-height: 420px; overflow-y: auto; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; }
+.questions li { border-bottom: 1px solid #eaeef2; padding: 2px 8px; }
+.questions li > button { border: 0; width: 100%; text-align: left; padding: 7px 4px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding-bottom: 12px; }
+.pair h3 { font-size: 14px; margin: 6px 0; }
+.pair .detail h2 { display: none; }
+@media (max-width: 760px) {
+  main { padding: 16px; }
+  header { display: block; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  table { display: block; overflow-x: auto; }
+  .upload input { max-width: 210px; }
+}

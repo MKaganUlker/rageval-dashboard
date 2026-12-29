@@ -92,4 +92,34 @@ describe("App", () => {
     await userEvent.upload(screen.getByLabelText("run file"), file);
     expect(await screen.findByRole("alert")).toHaveTextContent("Not a RAGEval run file.");
   });
+
+  it("compares two runs and lists what got better, worse or stays wrong", async () => {
+    const earlier: EvaluationRun = {
+      ...run, id: "r0", name: "old model",
+      results: run.results.map((r) => ({ ...r, metrics: [{ name: "hit_rate@3", value: r.example_id === "q3" ? 1 : 0 }] })),
+    };
+    const later = { ...run, results: run.results.map((r) => (r.example_id === "q3" ? { ...r, metrics: [{ name: "hit_rate@3", value: 0 }] } : r)) };
+    render(<App initial={later} initialBefore={earlier} />);
+    const area = within(screen.getByLabelText("comparison"));
+    expect(area.getByRole("button", { name: "better (1)" })).toHaveAttribute("aria-pressed", "true");
+    expect(area.getByText("What is RAG?")).toBeInTheDocument();
+    await userEvent.click(area.getByRole("button", { name: "worse (1)" }));
+    expect(area.getByText("What is recall?")).toBeInTheDocument();
+    await userEvent.click(area.getByRole("button", { name: "still wrong (1)" }));
+    await userEvent.click(area.getByText("What is MRR?"));
+    expect(area.getAllByLabelText("detail")).toHaveLength(2);
+  });
+
+  it("says so when two runs have nothing in common", () => {
+    const other = { ...run, id: "x", results: run.results.map((r) => ({ ...r, example_id: `other-${r.example_id}` })) };
+    render(<App initial={run} initialBefore={other} />);
+    expect(screen.getByRole("alert")).toHaveTextContent("cannot be compared");
+  });
+
+  it("opening another run ends the comparison", async () => {
+    render(<App initial={run} initialBefore={{ ...run, id: "r0" }} />);
+    await userEvent.upload(screen.getByLabelText("run file"), new File([JSON.stringify({ ...run, id: "r9" })], "r9.json", { type: "application/json" }));
+    await screen.findByText(/baseline ·/);
+    expect(screen.queryByLabelText("comparison")).not.toBeInTheDocument();
+  });
 });
