@@ -1,0 +1,646 @@
+{
+  "id": "sample",
+  "name": "sample run (synthetic)",
+  "results": [
+    {
+      "example_id": "q1",
+      "question": "How does chunk size affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c0-1",
+          "document_id": "doc-13",
+          "text": "Passage 1 about chunk size.",
+          "score": 0.817,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c0-2",
+          "document_id": "doc-03",
+          "text": "Passage 2 about chunk size.",
+          "score": 0.709,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c0-3",
+          "document_id": "doc-04",
+          "text": "Passage 3 about chunk size.",
+          "score": 0.632,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 60.9,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 1.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.754,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 1.0,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q2",
+      "question": "How does embedding model affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c1-1",
+          "document_id": "doc-14",
+          "text": "Passage 1 about embedding model.",
+          "score": 0.829,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c1-2",
+          "document_id": "doc-08",
+          "text": "Passage 2 about embedding model.",
+          "score": 0.745,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c1-3",
+          "document_id": "doc-14",
+          "text": "Passage 3 about embedding model.",
+          "score": 0.647,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 243.6,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q3",
+      "question": "How does re-ranking affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c2-1",
+          "document_id": "doc-02",
+          "text": "Passage 1 about re-ranking.",
+          "score": 0.821,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c2-2",
+          "document_id": "doc-13",
+          "text": "Passage 2 about re-ranking.",
+          "score": 0.748,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c2-3",
+          "document_id": "doc-08",
+          "text": "Passage 3 about re-ranking.",
+          "score": 0.648,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 349.0,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 1.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.645,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.333,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q4",
+      "question": "How does hybrid search affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c3-1",
+          "document_id": "doc-04",
+          "text": "Passage 1 about hybrid search.",
+          "score": 0.821,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c3-2",
+          "document_id": "doc-18",
+          "text": "Passage 2 about hybrid search.",
+          "score": 0.709,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c3-3",
+          "document_id": "doc-06",
+          "text": "Passage 3 about hybrid search.",
+          "score": 0.645,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 245.6,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q5",
+      "question": "How does top-k affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c4-1",
+          "document_id": "doc-03",
+          "text": "Passage 1 about top-k.",
+          "score": 0.822,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c4-2",
+          "document_id": "doc-20",
+          "text": "Passage 2 about top-k.",
+          "score": 0.74,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c4-3",
+          "document_id": "doc-18",
+          "text": "Passage 3 about top-k.",
+          "score": 0.629,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 153.1,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q6",
+      "question": "How does metadata filters affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c5-1",
+          "document_id": "doc-08",
+          "text": "Passage 1 about metadata filters.",
+          "score": 0.81,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c5-2",
+          "document_id": "doc-08",
+          "text": "Passage 2 about metadata filters.",
+          "score": 0.746,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c5-3",
+          "document_id": "doc-10",
+          "text": "Passage 3 about metadata filters.",
+          "score": 0.624,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 355.0,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 1.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.865,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.5,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q7",
+      "question": "How does query rewriting affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c6-1",
+          "document_id": "doc-04",
+          "text": "Passage 1 about query rewriting.",
+          "score": 0.824,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c6-2",
+          "document_id": "doc-06",
+          "text": "Passage 2 about query rewriting.",
+          "score": 0.712,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c6-3",
+          "document_id": "doc-05",
+          "text": "Passage 3 about query rewriting.",
+          "score": 0.603,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 191.8,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 1.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.981,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 1.0,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q8",
+      "question": "How does MRR affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c7-1",
+          "document_id": "doc-18",
+          "text": "Passage 1 about MRR.",
+          "score": 0.821,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c7-2",
+          "document_id": "doc-11",
+          "text": "Passage 2 about MRR.",
+          "score": 0.733,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c7-3",
+          "document_id": "doc-12",
+          "text": "Passage 3 about MRR.",
+          "score": 0.62,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 248.8,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q9",
+      "question": "How does recall@k affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c8-1",
+          "document_id": "doc-16",
+          "text": "Passage 1 about recall@k.",
+          "score": 0.815,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c8-2",
+          "document_id": "doc-03",
+          "text": "Passage 2 about recall@k.",
+          "score": 0.747,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c8-3",
+          "document_id": "doc-10",
+          "text": "Passage 3 about recall@k.",
+          "score": 0.618,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 397.5,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 1.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.911,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.5,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q10",
+      "question": "How does precision@k affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c9-1",
+          "document_id": "doc-12",
+          "text": "Passage 1 about precision@k.",
+          "score": 0.849,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c9-2",
+          "document_id": "doc-15",
+          "text": "Passage 2 about precision@k.",
+          "score": 0.732,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c9-3",
+          "document_id": "doc-20",
+          "text": "Passage 3 about precision@k.",
+          "score": 0.644,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 61.2,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 1.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.884,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.5,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q11",
+      "question": "How does hit rate affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c10-1",
+          "document_id": "doc-08",
+          "text": "Passage 1 about hit rate.",
+          "score": 0.83,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c10-2",
+          "document_id": "doc-16",
+          "text": "Passage 2 about hit rate.",
+          "score": 0.746,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c10-3",
+          "document_id": "doc-15",
+          "text": "Passage 3 about hit rate.",
+          "score": 0.63,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 140.0,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.0,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "example_id": "q12",
+      "question": "How does context window affect retrieval quality?",
+      "retrieved_contexts": [
+        {
+          "chunk_id": "c11-1",
+          "document_id": "doc-09",
+          "text": "Passage 1 about context window.",
+          "score": 0.815,
+          "rank": 1,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c11-2",
+          "document_id": "doc-12",
+          "text": "Passage 2 about context window.",
+          "score": 0.716,
+          "rank": 2,
+          "metadata": {}
+        },
+        {
+          "chunk_id": "c11-3",
+          "document_id": "doc-13",
+          "text": "Passage 3 about context window.",
+          "score": 0.602,
+          "rank": 3,
+          "metadata": {}
+        }
+      ],
+      "generated_answer": null,
+      "latency_ms": 94.3,
+      "created_at": "2026-12-29T10:00:00Z",
+      "metrics": [
+        {
+          "name": "hit_rate@3",
+          "value": 1.0,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "recall@3",
+          "value": 0.588,
+          "passed": null,
+          "metadata": {}
+        },
+        {
+          "name": "mrr",
+          "value": 0.333,
+          "passed": null,
+          "metadata": {}
+        }
+      ]
+    }
+  ],
+  "config": {
+    "top_k": 3
+  },
+  "created_at": "2026-12-29T10:00:00Z"
+}
